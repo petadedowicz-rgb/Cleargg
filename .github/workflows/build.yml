@@ -1,17 +1,22 @@
 name: Build
 on: [push, workflow_dispatch]
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Rozpakuj zipa
+        run: unzip -o "*.zip" -d source
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - run: mvn -B package
+      - name: Zbuduj przez Mavena
+        working-directory: source
+        run: mvn -B package
       - uses: actions/upload-artifact@v6
         with:
           name: ResetGracza
-          path: target/*.jar
+          path: source/target/*.jar
